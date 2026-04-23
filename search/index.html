@@ -25,7 +25,52 @@
   <div id="results"></div>
   <noscript><div class="empty">หน้านี้ต้องใช้ JavaScript เพื่อแสดงผลค้นหา</div></noscript>
   <script src="/search/search-data.min.js"></script>
-  <script>window.__SEARCH_BOOT__=true;</script>
   <script src="/search/search-app.js"></script>
+  <script>
+(function(){
+  function getQuery(){
+    try {
+      var fromSearch=new URLSearchParams(location.search).get('q');
+      if(fromSearch && fromSearch.trim()) return fromSearch.trim();
+    } catch(e) {}
+    try {
+      var m=location.href.match(/[?&]q=([^&#]+)/);
+      if(m) return decodeURIComponent(m[1].replace(/\+/g,' ')).trim();
+    } catch(e) {}
+    return '';
+  }
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  var q=getQuery();
+  var input=document.getElementById('q'); if(input) input.value=q;
+  var summary=document.getElementById('summary');
+  var results=document.getElementById('results');
+  var data=window.SEARCH_INDEX||[];
+  if(!q){ if(summary) summary.textContent='พิมพ์คำค้นหาเพื่อเริ่มค้น'; return; }
+  var needle=q.toLowerCase();
+  var out=[];
+  for(var i=0;i<data.length;i++){
+    var x=data[i], title=(x.t||''), snippet=(x.s||''), url=(x.u||'');
+    var hay=(title+' '+snippet+' '+url).toLowerCase();
+    if(hay.indexOf(needle)!==-1){
+      var score=0;
+      if(title.toLowerCase().indexOf(needle)!==-1) score+=20;
+      if(url.toLowerCase().indexOf(needle)!==-1) score+=8;
+      score += (hay.split(needle).length-1);
+      out.push({u:url,t:title,s:snippet,score:score});
+    }
+  }
+  out.sort(function(a,b){return b.score-a.score;});
+  out=out.slice(0,80);
+  if(summary) summary.textContent='ผลการค้นหา: '+out.length+' รายการ';
+  if(!results) return;
+  if(!out.length){ results.innerHTML='<div class="empty">ไม่พบผลลัพธ์</div>'; return; }
+  var h='';
+  for(var j=0;j<out.length;j++){
+    var r=out[j], href=(r.u&&r.u.slice(-1)==='/')?r.u:(r.u+'/');
+    h += '<a class="result" href="'+esc(href)+'"><div><strong>'+esc(r.t||r.u)+'</strong></div><div class="snippet">'+esc((r.s||'')+'...')+'</div><div class="meta">'+esc(r.u)+'</div></a>';
+  }
+  results.innerHTML=h;
+})();
+  </script>
 </body>
 </html>
