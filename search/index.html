@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ค้นหา | คู่มือวันคุ้มครองโลก</title>
+  <link rel="stylesheet" href="/_next/static/css/94cd018a3ebc0bb5.css">
+  <style>
+    body{max-width:900px;margin:0 auto;padding:20px}
+    .search-wrap{position:sticky;top:0;background:var(--bg);padding:12px 0}
+    .result{display:block;background:#fff;border-radius:14px;padding:14px 16px;margin:10px 0;box-shadow:var(--shadow-card);color:var(--text)}
+    .snippet{color:var(--text-secondary);font-size:14px}.meta{font-size:12px;color:var(--text-muted);margin-top:6px}
+    button{border:0;background:var(--grad-primary);color:#fff;padding:10px 14px;border-radius:12px}
+  </style>
+</head>
+<body>
+  <div class="search-wrap">
+    <form class="⌕" action="/search/" method="get">
+      <span class="search__icon">⌕</span>
+      <input name="q" id="q" class="search__input" type="⌕" placeholder="พิมพ์จังหวัด, ลานจอด, หัวข้อ…">
+      <button type="submit">ค้นหา</button>
+    </form>
+  </div>
+  <div id="summary" class="section-label">ผลการค้นหา</div>
+  <div id="results"></div>
+  <noscript><div class="empty">หน้านี้ต้องใช้ JavaScript เพื่อแสดงผลค้นหา</div></noscript>
+  <script src="/search/search-data.min.js"></script>
+  <script src="/search/search-app.js"></script>
+</body>
+</html>
